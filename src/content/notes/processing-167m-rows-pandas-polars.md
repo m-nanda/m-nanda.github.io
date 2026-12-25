@@ -94,7 +94,7 @@ schema_overrides = {
 ## Hasil adu cepat & adu irit memori
 
 ![Pandas vs Polars per Skala & Layer - Small Multiples Dumbbell Chart](./images/time-resources-id.png)
-![Complete Benchmark Results Table](./images/Full-Table-id.png)
+![Complete Benchmark Results Table](./images/Full-Table-Id.png)
 
 Tiga catatan utama dari hasil pengujian ini:
 
