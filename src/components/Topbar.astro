@@ -1,0 +1,36 @@
+---
+import { site } from '../config';
+import LangToggle from './LangToggle.astro';
+const nav = [
+  { href: '/home', id: 'Home', en: 'Home' },
+  { href: '/projects', id: 'Runs', en: 'Runs' },
+  { href: '/writing', id: 'Notes', en: 'Notes' },
+  { href: '/experience', id: 'Experiences', en: 'Experiences' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="/home" class="logo">{site.handle}<b>@</b>ml:~$<span class="caret"></span></a>
+    <nav class="nav">
+      {nav.map(n => (
+        <a href={n.href} aria-current={here === n.href ? 'page' : undefined}
+           data-id={n.id} data-en={n.en}>{n.id}</a>
+      ))}
+    </nav>
+    <div class="top-meta">
+      <span class="clock" id="clock">JKT --:--</span>
+      <LangToggle />
+      <span class="status"><span class="dot"></span>
+        <span data-id="TERBUKA UNTUK PROYEK" data-en="OPEN TO WORK">TERBUKA UNTUK PROYEK</span>
+      </span>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mMenu">MENU</button>
+    </div>
+  </div>
+</header>
+<nav class="m-menu" id="mMenu">
+  <button class="m-close" id="mClose">✕ CLOSE</button>
+  {nav.map((n, i) => (
+    <a href={n.href}><span>0{i + 1}</span><span data-id={n.id} data-en={n.en}>{n.id}</span></a>
+  ))}
+</nav>

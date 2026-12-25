@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteRow from '../components/NoteRow.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes'))
+  .filter(n => n.data.lang !== 'en' && !n.slug.endsWith('-en'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const types = ['all', 'eksperimen', 'catatan', 'case-study'];
+const LABEL: Record<string, [string, string]> = { all: ['Semua', 'All'], eksperimen: ['Eksperimen', 'Experiment'], catatan: ['Catatan', 'Note'], 'case-study': ['Studi Kasus', 'Case Study'] };
+---
+<BaseLayout title="Notes - m-nanda" description="Catatan eksperimen data dan ML/AI Muhammad Nanda Setiawan.">
+  <section>
+    <div class="wrap">
+      <p class="kicker reveal"><i>//</i> 03 - <span data-id="arsip catatan" data-en="notes archive">arsip catatan</span></p>
+      <div class="sec-head"><h2 class="sec-title"><span>{notes.length} <span data-id="catatan terlog" data-en="notes logged">catatan terlog</span></span></h2></div>
+      <div class="filters reveal">
+        {types.map(c => (
+          <button class="fchip" class:list={{ on: c === 'all' }} data-f={c}
+            data-id={LABEL[c][0]} data-en={LABEL[c][1]}>{LABEL[c][0]}</button>
+        ))}
+      </div>
+      {notes.map((w, i) => <NoteRow note={w} index={i} />)}
+      <div class="empty" style="display:none">// <b data-id="0 catatan pada kategori ini - draft pertama sedang ditulis." data-en="0 notes in this category - first draft in progress.">0 catatan pada kategori ini - draft pertama sedang ditulis.</b> <span class="tcaret"></span></div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  document.querySelectorAll('.fchip').forEach(ch => ch.addEventListener('click', () => {
+    document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c === ch));
+    const f = ch.dataset.f; let visible = 0;
+    document.querySelectorAll('[data-type]').forEach(row => {
+      const show = f === 'all' || (row as HTMLElement).dataset.type === f;
+      (row as HTMLElement).style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.querySelector('.empty')!.setAttribute('style', visible ? 'display:none' : '');
+  }));
+</script>

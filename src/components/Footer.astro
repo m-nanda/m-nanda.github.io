@@ -1,0 +1,27 @@
+---
+import { site } from '../config';
+---
+<footer class="contact">
+  <div class="wrap">
+    <p class="kicker reveal"><i>//</i> <span data-id="kontak" data-en="contact">kontak</span></p>
+    <h2 class="sec-title reveal">
+      <span data-id="Butuh bantuan untuk proyek data atau ML/AI?" data-en="Need help with a data or ML/AI project?">Butuh bantuan untuk proyek data atau ML/AI?</span>
+    </h2>
+    <p class="reveal d1" style="color:var(--muted);margin:.8rem 0 1.6rem"
+       data-id="Saya terbuka untuk membantu secara remote: pengolahan data, modeling dan pembangunan solusi ML/AI, hingga pendampingan proyek."
+       data-en="I'm open to helping remotely: data processing, ML/AI modeling and solution development, through to project mentoring.">
+       Saya terbuka untuk membantu secara remote: pengolahan data, modeling dan pembangunan solusi ML/AI, hingga pendampingan proyek.</p>
+    <a href={`mailto:${site.email}`} class="email-big reveal d2">{site.email}</a>
+    <div class="socials reveal d3">
+      <a href={site.socials.github}>github ↗</a>
+      <a href={site.socials.linkedin}>linkedin ↗</a>
+      <!-- <a href={site.socials.kaggle}>kaggle ↗</a> -->
+      <!-- <a href={site.socials.huggingface}>huggingface ↗</a> -->
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 {site.name}</span>
+      <span><span id="clock2">--:--</span> · GMT+7 · page 1 of 1</span>
+      <button class="to-top" id="toTop" aria-label="ke atas">↑</button>
+    </div>
+  </div>
+</footer>

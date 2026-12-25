@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RunCard from '../components/RunCard.astro';
+import { getCollection } from 'astro:content';
+const runs = (await getCollection('runs')).filter(r => !r.slug.endsWith('-en'));
+const cats = ['all', ...new Set(runs.map(r => r.data.category)), 'CV'];
+---
+<BaseLayout title="Runs - m-nanda" description="Arsip run dan proyek ML/AI Muhammad Nanda Setiawan.">
+  <section>
+    <div class="wrap">
+      <p class="kicker reveal"><i>//</i> 02 - <span data-id="arsip run" data-en="run archive">arsip run</span></p>
+      <div class="sec-head"><h2 class="sec-title"><span>{runs.length} run <span data-id="terlog" data-en="logged">terlog</span></span></h2></div>
+      <div class="filters reveal">
+        {cats.map((c, i) => (
+          <button class="fchip" class:list={{ on: c === 'all' }} data-f={c}
+            data-id={c === 'all' ? 'Semua' : c} data-en={c === 'all' ? 'All' : c}>
+            {c === 'all' ? 'Semua' : c}
+          </button>
+        ))}
+      </div>
+      <div class="runs-grid">{runs.map((r, i) => <RunCard run={r} index={i} />)}</div>
+      <div class="empty" style="display:none">// <b data-id="0 run terlog pada kategori ini - slot dicadangkan untuk eksperimen mendatang." data-en="0 runs logged in this category - slot reserved for future experiments.">0 run terlog pada kategori ini - slot dicadangkan untuk eksperimen mendatang.</b> <span class="tcaret"></span></div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  document.querySelectorAll('.fchip').forEach(ch => ch.addEventListener('click', () => {
+    document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c === ch));
+    const f = ch.dataset.f; let visible = 0;
+    document.querySelectorAll('[data-cat]').forEach(card => {
+      const show = f === 'all' || (card as HTMLElement).dataset.cat === f;
+      (card as HTMLElement).style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.querySelector('.empty')!.setAttribute('style', visible ? 'display:none' : '');
+  }));
+</script>

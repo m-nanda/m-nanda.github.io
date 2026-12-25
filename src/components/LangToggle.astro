@@ -1,0 +1,22 @@
+<div class="lang-toggle" role="group" aria-label="Pilih bahasa">
+  <button data-lang="id">ID</button>
+  <button data-lang="en">EN</button>
+</div>
+<script>
+  // Konvensi BARU: data-id = teks Indonesia, data-en = teks Inggris (opsional).
+  const apply = (l: 'id' | 'en') => {
+    localStorage.setItem('lang', l);
+    document.documentElement.lang = l;
+    document.body.dataset.lang = l;
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const h = el as HTMLElement;
+      const txt = l === 'en' ? (h.dataset.en || h.dataset.id) : h.dataset.id;
+      if (txt != null) h.textContent = txt;
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(b =>
+      b.classList.toggle('on', b.dataset.lang === l));
+  };
+  document.querySelectorAll('.lang-toggle button').forEach(b =>
+    b.addEventListener('click', () => apply(b.dataset.lang as 'id' | 'en')));
+  apply((localStorage.getItem('lang') as 'id' | 'en') || 'id');
+</script>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const XP = [
+  { t: ['2022 - kini', '2022 - now'], h: ['Digital Twin ML: Operasi Pembangkit', 'ML Digital Twin: Power Plant Operations'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
+    d: ['Memimpin pengembangan fitur ML untuk digital twin pembangkit berbasis data lapangan yang tidak andal, tervalidasi lewat visualisasi interaktif; memangkas pemrosesan manual dari 1-2 hari menjadi 1-2 menit, terdeploy di 3 unit dan diadopsi sebagai fondasi untuk 5 unit lainnya.',
+        'Led ML feature development for a power-plant digital twin built on unreliable field data, validated through interactive visualization; cut manual processing from 1-2 days to 1-2 minutes, deployed to 3 units and adopted as the foundation for 5 more.'] },
+  { t: ['2022 - kini', '2022 - now'], h: ['NLP: RAG & Text-to-SQL', 'NLP: RAG & Text-to-SQL'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
+    d: ['Membangun prototipe RAG dan pencarian semantik atas dokumen teknis panjang (sitasi file, bagian, dan halaman, menjawab “tidak ditemukan” bila bukti tidak ada), serta antarmuka text-to-SQL yang aman: parsing SQL, allowlist tabel, LIMIT wajib, eksekusi read-only, dan validasi golden set. Retrieval hybrid BM25 + dense dengan reranking, berjalan on-premise dari llama.cpp di CPU hingga vLLM di GPU.',
+        'Built a RAG prototype and semantic search over long technical documents (file, section, and page citations, answering “not found” when evidence is missing), plus a safe text-to-SQL interface: SQL parsing, table allowlist, mandatory LIMIT, read-only execution, and golden-set validation. Hybrid BM25 + dense retrieval with reranking, running on-premise from llama.cpp on CPU to vLLM on GPU.'] },
+  { t: ['2022 - kini', '2022 - now'], h: ['Credit Scoring & Pipeline Data', 'Credit Scoring & Data Pipelines'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
+    d: ['Membangun fitur credit scoring dan menjaga pipeline batch harian; mengurangi waktu refresh laporan dari 6 jam jadi 40 menit.',
+        'Building credit-scoring features and maintaining daily batch pipelines; cut report refresh time from 6 hours to 40 minutes.'] },
+];
+const OTHER = [
+  { t: ['2026', '2026'], kind: ['Capstone Advisor', 'Capstone Advisor'],
+    h: ['Coding Camp', 'Coding Camp'], org: 'powered by DBS Foundation' },
+  { t: ['2025', '2025'], kind: ['Capstone Advisor', 'Capstone Advisor'],
+    h: ['Asah', 'Asah'], org: 'led by Dicoding' },
+  { t: ['2025', '2025'], kind: ['Capstone Advisor', 'Capstone Advisor'],
+    h: ['Laskar AI', 'Laskar AI'], org: '' },
+  { t: ['2025', '2025'], kind: ['Dosen Tamu Internasional', 'International Guest Lecturer'],
+    h: ['Dept. of Mathematics', 'Dept. of Mathematics'], org: 'Institut Teknologi Sepuluh Nopember (ITS)' },
+  { t: ['2025', '2025'], kind: ['Mentor', 'Mentor'],
+    h: ['Narasio Data', 'Narasio Data'], org: '' },
+  { t: ['2025', '2025'], kind: ['Narasumber', 'Speaker'],
+    h: ['Seminar Series #8 - Jurusan Matematika', 'Seminar Series #8 - Department of Mathematics'], org: 'Universitas Mulawarman' },
+  { t: ['2024', '2024'], kind: ['Mentor', 'Mentor'],
+    h: ['Samsung Innovation Campus - AI & IoT Bootcamp Batch 5', 'Samsung Innovation Campus - AI & IoT Bootcamp Batch 5'], org: 'Samsung' },
+  { t: ['2024', '2024'], kind: ['Dosen Tamu', 'Guest Lecturer'],
+    h: ['Dept. of Informatics', 'Dept. of Informatics'], org: 'Telkom University Surabaya' },
+  { t: ['2023 - 2024', '2023 - 2024'], kind: ['Kontributor', 'Contributor'],
+    h: ['Bangkit Academy', 'Bangkit Academy'], org: 'led by Google, Tokopedia, Gojek & Traveloka' },
+];
+
+const PUBS = [
+  { year: '2022',
+    title: 'Cardiovascular disease detection from high utility rare rule mining',
+    authors: ['Iqbal, M.', 'Setiawan, M. N.', 'Irawan, M. I.', 'Ku Khalif, K. M. N.', 'Muhammad, N.', 'Mohd Aziz, M. K. B.'],
+    me: 'Setiawan, M. N.',   // ← SAMAKAN dengan penulisan namamu di daftar penulis paper
+    journal: 'Artificial Intelligence in Medicine',
+    vol: '131', pages: '102347',
+    doi: '10.1016/j.artmed.2022.102347' },
+];
+
+const GROUPS = [
+  { h: ['Bahasa & Core', 'Languages & Core'], items: ['Python', 'SQL', 'Git', 'Linux'] },
+  { h: ['ML & DL', 'ML & DL'], items: ['scikit-learn', 'PyTorch', 'Transformers', 'XGBoost / LightGBM', 'Optuna'] },
+  { h: ['Data & Infra', 'Data & Infra'], items: ['pandas', 'PostgreSQL', 'Docker', 'DVC', 'GitHub Actions', 'FastAPI'] },
+  { h: ['Konsep', 'Concepts'], items: ['Feature engineering', 'Desain eksperimen', 'A/B testing', 'Model monitoring'] },
+];
+
+---
+<BaseLayout title="Specs - m-nanda" description="Pengalaman profesional Muhammad Nanda Setiawan: digital twin ML, NLP/RAG, credit scoring, mentoring, pendidikan, dan publikasi.">
+  <section>
+    <div class="wrap">
+      <div class="cv-grid">
+      <aside class="cv-sticky reveal">
+        <p class="kicker"><i>//</i> 04 - curriculum vitae</p>
+        <h2 style="font-family:var(--ff-disp);font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1;margin:.8rem 0 1rem">
+          <span data-id="Pengalaman" data-en="professional">Pengalaman</span><br>
+          <em><span data-id="profesional" data-en="Experience">profesional</span></em>
+        </h2>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.5rem"
+          data-id="Ringkasan perjalanan karier, pendidikan, dan kemampuan teknis."
+          data-en="A summary of my career journey, education, and technical capabilities.">
+          Ringkasan perjalanan karier, pendidikan, dan kemampuan teknis.</p>
+        <a class="btn solid" href="/cv.pdf" data-id="Unduh CV (PDF) ↓" data-en="Download CV (PDF) ↓">Unduh CV (PDF) ↓</a>
+      </aside>
+        <div>
+          <div class="cv-block reveal">
+            <h4 data-id="Pengalaman" data-en="Experience">Pengalaman</h4>
+            {XP.map((x, i) => (
+              <div class="xrow reveal d{i}">
+                <span class="t"><span data-id={x.t[0]} data-en={x.t[1]}>{x.t[0]}</span></span>
+                <div>
+                  <h5><span data-id={x.h[0]} data-en={x.h[1]}>{x.h[0]}</span></h5>
+                  <p class="org">{x.org}</p>
+                  <p><span data-id={x.d[0]} data-en={x.d[1]}>{x.d[0]}</span></p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="cv-block reveal">
+            <h4 data-id="Pengalaman lain" data-en="Other experience">Pengalaman lain</h4>
+            <p class="mono" style="color:var(--dim);margin:-.4rem 0 .8rem"
+              data-id="komunitas & pembicara" data-en="community & speakers">komunitas & pembicara</p>
+            {OTHER.map(x => (
+              <div class="orow">
+                <span class="t"><span data-id={x.t[0]} data-en={x.t[1]}>{x.t[0]}</span></span>
+                <span class="k" data-id={x.kind[0]} data-en={x.kind[1]}>{x.kind[0]}</span>
+                <span class="w">
+                  <span data-id={x.h[0]} data-en={x.h[1]}>{x.h[0]}</span>
+                  {x.org && <span class="o"> - {x.org}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div class="cv-block reveal">
+            <h4 data-id="Pendidikan & sertifikat" data-en="Education & certificates">Pendidikan & sertifikat</h4>
+            <div class="xrow"><span class="t">2017 - 2021</span>
+              <div><h5><span data-id="S1 Matematika" data-en="Bachelor's in Mathematics">S1 Matematika</span></h5><p class="org">Institut Teknologi Sepuluh Nopember (ITS)</p>
+              <p><span data-id="Tugas Akhir: Deteksi Penyakit Kardiovaskular Menggunakan Metode High Utility Rare Itemset Mining." data-en="Final Project: Cardiovascular Disease Detection Using the High-Utility Rare Itemset Mining Method.">Tugas Akhir: Deteksi Penyakit Kardiovaskular Menggunakan Metode High Utility Rare Itemset Mining.</span></p></div>
+            </div>
+            <!-- <div class="xrow"><span class="t">2024</span><div><h5>Google Data Analytics Certificate</h5><p class="org">Coursera</p></div></div> -->
+            <!-- <div class="xrow"><span class="t">2025</span><div><h5>Dicoding: Machine Learning Developer</h5><p class="org">Bangkit Academy</p></div></div> -->
+          </div>
+          <div class="cv-block reveal">
+            <h4 data-id="Publikasi" data-en="Publications">Publikasi</h4>
+            {PUBS.map(p => (
+              <div class="xrow">
+                <span class="t">{p.year}</span>
+                <div class="pub">
+                  <h5>{p.title}</h5>
+                  <p class="authors">
+                    {p.authors.map((a, i) => (<>{i > 0 && ', '}{a === p.me ? <span class="me">{a}</span> : a}</>))}
+                  </p>
+                  <p class="src">{p.journal} · Vol. {p.vol}, {p.pages}
+                    <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI ↗</a>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="cv-block reveal">
+            <h4 data-id="Kemampuan" data-en="Capabilities">Kemampuan</h4>
+            {GROUPS.map(g => (
+              <div style="margin-bottom:1.2rem">
+                <p class="mono" style="color:var(--muted);margin-bottom:.5rem" data-id={g.h[0]} data-en={g.h[1]}>{g.h[0]}</p>
+                <div class="chips">{g.items.map(it => <span class="tag">{it}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

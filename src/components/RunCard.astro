@@ -1,0 +1,26 @@
+---
+import Cover from './Cover.astro';
+const { run, index } = Astro.props;
+const f = run.data;
+const ST: Record<string, [string, string]> = {
+  experiment: ['EKSPERIMEN', 'EXPERIMENT'],
+  wip: ['WIP', 'WIP'],
+  deployed: ['DEPLOYED', 'DEPLOYED'],
+};
+---
+<a class="card reveal" href={`/projects/${run.slug}`} data-cat={f.category}>
+  <div class="card-head">
+    <span class="rid">run_{String(index + 1).padStart(2, '0')} // <b>{run.slug}</b></span>
+    <span class="st {f.status}" data-id={ST[f.status][0]} data-en={ST[f.status][1]}>{ST[f.status][0]}</span>
+  </div>
+  <div class="cover"><Cover cover={f.cover} slug={run.slug} /></div>
+  {(f.metrics?.length || f.metric) && <div class="card-metric" class:list={{ warn: f.warn }}>{(f.metrics ?? [f.metric]).map((m, i) => <span>{i > 0 && '· '}{m!.k} <b>{m!.v}</b></span>)}</div>}
+  <div class="card-body">
+    <h3>
+      <span data-id={f.title_id} data-en={f.title_en ?? f.title_id}>{f.title_id}</span>
+      {!f.title_en && <span class="lang-badge en-only">ID</span>}
+    </h3>
+    <p><span data-id={f.excerpt_id} data-en={f.excerpt_en ?? f.excerpt_id}>{f.excerpt_id}</span></p>
+    <div class="tags">{f.tags.map((t: string, i: number) => <span class="tag" data-id={t} data-en={f.tags_en?.[i] ?? t}>{t}</span>)}</div>
+  </div>
+</a>

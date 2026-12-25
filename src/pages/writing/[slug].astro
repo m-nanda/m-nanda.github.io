@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes
+    .filter(n => n.data.lang !== 'en' && !n.slug.endsWith('-en'))          // file -en tidak punya URL sendiri
+    .map(note => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const f = note.data;
+const { Content } = await note.render();
+
+const all = await getCollection('notes');
+const enNote = all.find(n => n.slug === `${note.slug}-en`) ?? null;
+const EnContent = enNote ? (await enNote.render()).Content : null;
+---
+<BaseLayout title={`${f.title_id} - ${note.slug}`} description={f.excerpt_id}>
+  <section><div class="wrap">
+    <a class="detail-back" href="/writing" data-id="← semua catatan" data-en="← all notes">← semua catatan</a>
+    <div class="reveal">
+      <div class="chips" style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <span class="tchip">{f.type}</span>
+        <span class="tag">{f.date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} · {f.read} min</span>
+      </div>
+      <h1 class="detail-head" style="margin-top:1rem">
+        <span data-id={f.title_id} data-en={f.title_en ?? f.title_id}>{f.title_id}</span>
+      </h1>
+    </div>
+    {!enNote && (
+      <div class="notice en-only">ⓘ This content is not yet available in English - showing the Indonesian version.</div>
+    )}
+    <div class="article" style="margin-top:2rem">
+      <p class="lead"><span data-id={f.excerpt_id} data-en={f.excerpt_en ?? f.excerpt_id}>{f.excerpt_id}</span></p>
+      <div class="lang-body lang-id article-body"><Content /></div>
+      {EnContent && <div class="lang-body lang-en article-body"><EnContent /></div>}
+      <div class="chips" style="margin-top:2rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        {f.tags.map((t: string) => <span class="tag">#{t}</span>)}
+      </div>
+    </div>
+  </div></section>
+</BaseLayout>

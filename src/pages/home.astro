@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RunCard from '../components/RunCard.astro';
+import NoteRow from '../components/NoteRow.astro';
+import { site } from '../config';
+import { getCollection } from 'astro:content';
+
+const runs = (await getCollection('runs')).filter(r => !r.slug.endsWith('-en'));
+const notes = (await getCollection('notes'))
+  .filter(n => n.data.lang !== 'en' && !n.slug.endsWith('-en'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Tanggal otomatis: bulan & tahun saat build
+const now = new Date();
+const bulan = now.toLocaleDateString('id-ID', { month: 'long' }); // Desember
+const tahun = now.getFullYear(); // 2026
+const edisi = `${bulan.charAt(0).toUpperCase() + bulan.slice(1)} ${tahun}`;
+// Metrik ticker diambil dari run terlog (bukan angka statis) agar selalu bersumber.
+const tickerMetrics = runs.flatMap(r => r.data.metrics ?? (r.data.metric ? [r.data.metric] : [])).slice(0, 2);
+---
+<BaseLayout title={`${site.handle} - portfolio`} description="Portfolio Muhammad Nanda Setiawan, Data Scientist / ML Engineer: pengolahan data, modeling ML/AI, dan pendampingan proyek untuk bisnis, mahasiswa, dan researcher.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="kicker"><i>//</i> <span data-id="personal web" data-en="personal web">personal web</span> <i>· {edisi}</i></p>
+        <h1 class="spec"><span class="ver">Muhammad <span class="w">Nanda</span> Setiawan</span></h1>
+        <table class="spec-table reveal d1">
+          <tr><td data-id="Domain" data-en="Domain">Domain</td><td>ML / AI · DATA SCIENCE</td></tr>
+          <tr><td data-id="Pengalaman" data-en="Experience">Pengalaman</td><td data-id="4 tahun" data-en="4 years">4 tahun</td></tr>
+          <tr><td data-id="Run terlog" data-en="Runs logged">Run terlog</td><td>{runs.length} runs · {notes.length} notes</td></tr>
+          <tr><td data-id="Status" data-en="Status">Status</td><td class="v-ok">● <span data-id="tersedia - remote/hybrid" data-en="available - remote/hybrid">tersedia - remote/hybrid</span></td></tr>
+        </table>
+        <div class="hero-actions reveal d2">
+          <a class="btn solid" href="/projects" data-id="Lihat run →" data-en="View runs →">Lihat run →</a>
+          <a class="btn ghost" href="/cv.pdf" data-id="Unduh CV ↓" data-en="Download CV ↓">Unduh CV ↓</a>
+        </div>
+      </div>
+      <figure class="blueprint reveal d1">
+        <div class="frame"><img src="/portrait.JPG" alt={`Potret ${site.name}`} /></div>
+        <figcaption class="bp-cap" data-id="Muhammad Nanda S. - Data Scientist / ML Engineer · Surabaya, ID · remote" data-en="Muhammad Nanda S. - Data Scientist / ML Engineer · Surabaya, ID · remote">Muhammad Nanda S. - Data Scientist / ML Engineer · Surabaya, ID · remote</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>{tickerMetrics.map(m => <>{m.k} <b>{m.v}</b> <i>✦</i> </>)}runs logged <b>{runs.length}</b> <i>✦</i> notes <b>{notes.length}</b> <i>✦</i></span>
+    <span>{tickerMetrics.map(m => <>{m.k} <b>{m.v}</b> <i>✦</i> </>)}runs logged <b>{runs.length}</b> <i>✦</i> notes <b>{notes.length}</b> <i>✦</i></span>
+  </div></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title"><span class="no">01 //</span><span data-id="Run terbaru" data-en="Recent runs">Run terbaru</span></h2>
+        <a class="link-arrow" href="/projects" data-id="lihat semua →" data-en="view all →">lihat semua →</a>
+      </div>
+      <div class="runs-grid">{runs.slice(0, 3).map((r, i) => <RunCard run={r} index={i} />)}</div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title"><span class="no">02 //</span><span data-id="Catatan terbaru" data-en="Latest notes">Catatan terbaru</span></h2>
+        <a class="link-arrow" href="/writing" data-id="lihat semua →" data-en="view all →">lihat semua →</a>
+      </div>
+      {notes.slice(0, 2).map((w, i) => <NoteRow note={w} index={i} />)}
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <div>
+        <p class="kicker"><i>//</i> next step</p>
+        <h2><span data-id="Rekam jejak lengkap" data-en="Full track record">Rekam jejak lengkap</span><br><em><span data-id="ada di halaman specs." data-en="lives on the specs page.">ada di halaman specs.</span></em></h2>
+      </div>
+      <a class="btn solid" href="/experience" data-id="Buka Experience →" data-en="Open Experience →">Buka Experience →</a>
+    </div>
+  </section>
+</BaseLayout>

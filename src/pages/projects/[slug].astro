@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const runs = await getCollection('runs');
+  return runs
+    .filter(r => !r.slug.endsWith('-en'))          // file -en tidak punya URL sendiri
+    .map(run => ({
+      params: { slug: run.slug },
+      props: { run }
+    }));
+}
+
+const { run } = Astro.props;
+const { Content } = await run.render();
+const f = run.data;
+
+const all = await getCollection('runs');
+const enRun = all.find(r => r.slug === `${run.slug}-en`) ?? null;
+const EnContent = enRun ? (await enRun.render()).Content : null;
+---
+<BaseLayout title={`${f.title_id} - ${run.slug}`} description={f.excerpt_id}>
+  <section><div class="wrap">
+    <a class="detail-back" href="/projects" data-id="← semua run" data-en="← all runs">← semua run</a>
+    <div class="reveal">
+      <div class="chips">
+        <span class="st {f.status}">{f.status.toUpperCase()}</span>
+        <span class="tag">{f.category}</span>
+        {f.tags.map((t: string, i: number) => <span class="tag" data-id={t} data-en={f.tags_en?.[i] ?? t}>{t}</span>)}
+      </div>
+      <h1 class="detail-head" style="margin-top:1rem">
+        <span data-id={f.title_id} data-en={f.title_en ?? f.title_id}>{f.title_id}</span>
+      </h1>
+    </div>
+    {!enRun && (
+      <div class="notice en-only">ⓘ This content is not yet available in English - showing the Indonesian version.</div>
+    )}
+    <figure class="detail-cover reveal">
+      <Cover cover={f.cover} slug={run.slug} />
+      <figcaption>fig. {run.slug} · {f.year}</figcaption>
+    </figure>
+    <dl class="meta-grid reveal">
+      <div><dt>Role</dt><dd><span data-id={f.role_id} data-en={f.role_en ?? f.role_id}>{f.role_id}</span></dd></div>
+      {f.period && <div><dt>Period</dt><dd>{f.period}</dd></div>}
+      <div><dt>Dataset</dt><dd class="hi">{f.dataset}</dd></div>
+      <div><dt>Stack</dt><dd>{f.stack}</dd></div>
+      {f.impact_id && <div><dt>Impact</dt><dd class="hi"><span data-id={f.impact_id} data-en={f.impact_en ?? f.impact_id}>{f.impact_id}</span></dd></div>}
+    </dl>
+    <article class="article">
+      <div class="lang-body lang-id article-body"><Content /></div>
+      {EnContent && <div class="lang-body lang-en article-body"><EnContent /></div>}
+    </article>
+  </div></section>
+</BaseLayout>

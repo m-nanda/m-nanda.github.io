@@ -1,0 +1,25 @@
+---
+const { note, index } = Astro.props;
+const f = note.data;
+const TYPE: Record<string, [string, string]> = {
+  eksperimen: ['Eksperimen', 'Experiment'],
+  catatan: ['Catatan', 'Note'],
+  'case-study': ['Studi Kasus', 'Case Study'],
+};
+const date = f.date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+<a class="nrow reveal" href={`/writing/${note.slug}`} data-type={f.type}>
+  <span class="nrow-num">{String(index + 1).padStart(2, '0')} //</span>
+  <span>
+    <span class="nrow-title">
+      <span data-id={f.title_id} data-en={f.title_en ?? f.title_id}>{f.title_id}</span>
+      {!f.title_en && <span class="lang-badge en-only">ID</span>}
+    </span>
+    <span class="nrow-ex"><span data-id={f.excerpt_id} data-en={f.excerpt_en ?? f.excerpt_id}>{f.excerpt_id}</span></span>
+  </span>
+  <span class="nrow-meta">
+    <span class="tchip" data-id={TYPE[f.type][0]} data-en={TYPE[f.type][1]}>{TYPE[f.type][0]}</span>
+    <span>{date} · {f.read} <span data-id="mnt baca" data-en="min read">mnt baca</span></span>
+    <span class="nrow-arrow">→</span>
+  </span>
+</a>

@@ -1,0 +1,133 @@
+---
+interface Props { cover: any; slug: string; }
+const { cover, slug } = Astro.props;
+const kind = cover?.kind ?? 'pattern';
+
+const W = 560, H = 170, P = 14;
+const toPath = (arr: number[]) => arr
+  .map((v, i) => [P + i * (W - 2 * P) / (arr.length - 1), H - P - ((v - 35) / 40) * (H - 2 * P)])
+  .map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+
+const palette = ['#4fd8eb', '#ff6a00', '#9db2c6', '#7ee2a0'];
+function spark(s: string) {
+  let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const out: number[] = []; let v = 50;
+  for (let i = 0; i < 28; i++) {
+    h = (h * 1103515245 + 12345) >>> 0;
+    v += ((h % 100) / 100 - 0.5) * 14; v = Math.max(37, Math.min(72, v));
+    out.push(Math.round(v * 10) / 10);
+  }
+  return out;
+}
+const barMax = kind === 'bars' ? Math.max(...cover.items.map((i: any) => i.value), 1) : 1;
+const sc = kind === 'scatter' ? (() => {
+  const pts = cover.series.flatMap((s: any) => s.points);
+  const xs = pts.map((p: number[]) => p[0]), ys = pts.map((p: number[]) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const xp = (v: number) => P + ((v - x0) / ((x1 - x0) || 1)) * (W - 2 * P);
+  const yp = (v: number) => H - P - 10 - ((v - y0) / ((y1 - y0) || 1)) * (H - 2 * P - 26);
+  return { xp, yp };
+})() : null;
+const iv = kind === 'interval' ? (() => {
+  const lo = Math.min(...cover.rows.map((r: any) => r.lo));
+  const hi = Math.max(...cover.rows.map((r: any) => r.hi));
+  const pad = (hi - lo) * 0.08 || 1;
+  const d0 = lo - pad, d1 = hi + pad, x0 = 118, x1 = W - P - 16;
+  const xp = (v: number) => x0 + ((v - d0) / (d1 - d0)) * (x1 - x0);
+  const hot = (r: any) => r.mid < r.lo || r.mid > r.hi || (cover.threshold != null && r.hi - r.lo > cover.threshold);
+  return { xp, x0, x1, d0: Math.round(d0), d1: Math.round(d1), hot };
+})() : null;
+const sparkPts = kind === 'pattern' ? spark(slug) : [];
+const bw = 110, bh = 44;
+---
+{kind === 'chart' && (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="metric chart">
+    {[1,2,3,4].map(i => <line x1={P} y1={P + i * (H - 2*P) / 5} x2={W - P} y2={P + i * (H - 2*P) / 5} stroke="rgba(150,172,192,.12)" stroke-width="1" />)}
+    <path d={toPath(cover.a)} fill="none" stroke="rgba(150,172,192,.5)" stroke-width="1.5" stroke-dasharray="4 4" />
+    <path class="draw" pathLength="1" d={toPath(cover.b)} fill="none" stroke="#4fd8eb" stroke-width="2" />
+    <text x={P} y="12" fill="#5c6875" style="font:9px 'JetBrains Mono'">actual ─ ─ / predict ─</text>
+  </svg>
+)}
+{kind === 'terminal' && (
+  <div class="term">
+    {cover.lines.map((l: [string, string], i: number) => (
+      <div class="tline" style={`--i:${i}`}>
+        <span class={l[1] === 'p' ? 'p' : l[1] === 'h' ? 'h' : 'o'}>{l[0]}</span>
+      </div>
+    ))}
+    <div class="tline" style={`--i:${cover.lines.length}`}><span class="tcaret"></span></div>
+  </div>
+)}
+{kind === 'diagram' && (
+  <svg viewBox={`0 0 ${W} 150`} role="img" aria-label="pipeline diagram">
+    <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4fd8eb" /></marker></defs>
+    {cover.nodes.map((n: string, i: number) => {
+      const gap = (W - cover.nodes.length * bw) / (cover.nodes.length - 1);
+      const x = i * (bw + gap), y = (150 - bh) / 2, hot = i === cover.nodes.length - 1;
+      return (<g>
+        <rect x={x} y={y} width={bw} height={bh} fill="#141c25" stroke={hot ? '#ff6a00' : 'rgba(150,172,192,.4)'} stroke-width="1.2" />
+        <text x={x + bw/2} y={y + bh/2 + 3} text-anchor="middle" fill={hot ? '#ff6a00' : '#8b98a7'} style="font:9.5px 'JetBrains Mono'">{n}</text>
+        {i < cover.nodes.length - 1 && <line class="draw" pathLength="1" x1={x + bw} y1={75} x2={x + bw + gap - 6} y2={75} stroke="#4fd8eb" stroke-width="1.4" marker-end="url(#ar)" />}
+      </g>);
+    })}
+  </svg>
+)}
+{kind === 'bars' && (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={cover.title ?? 'bar chart'}>
+    {cover.title && <text x={P} y="12" fill="#5c6875" style="font:9px 'JetBrains Mono'">{cover.title}</text>}
+    <line x1={118} y1={20} x2={118} y2={H - P} stroke="rgba(150,172,192,.25)" stroke-width="1" />
+    {cover.items.map((it: any, i: number) => {
+      const rowH = (H - 42) / cover.items.length, y = 24 + i * rowH, bh2 = Math.min(18, rowH * 0.52);
+      const wv = (W - 118 - 56) * (it.value / barMax);
+      return (<g>
+        <text x={P} y={y + bh2 / 2 + 3} fill="#8b98a7" style="font:9px 'JetBrains Mono'">{it.label}</text>
+        <rect class="barfill" style={`animation-delay:${i * 0.12}s`} x={118} y={y} width={Math.max(wv, 2)} height={bh2} fill={it.hot ? '#ff6a00' : 'rgba(79,216,232,.75)'} />
+        <text x={124 + wv} y={y + bh2 / 2 + 3} fill={it.hot ? '#ff6a00' : '#cfe9f2'} style="font:9px 'JetBrains Mono'">{it.value}</text>
+      </g>);
+    })}
+  </svg>
+)}
+{kind === 'scatter' && sc && (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="scatter plot">
+    {[1,2,3,4].map(i => <line x1={P} y1={P + 10 + i * (H - 2 * P - 26) / 5} x2={W - P} y2={P + 10 + i * (H - 2 * P - 26) / 5} stroke="rgba(150,172,192,.12)" stroke-width="1" />)}
+    {cover.series.map((s: any, si: number) => {
+      const col = s.color ?? palette[si % palette.length];
+      return (<g>
+        <circle cx={P + si * 122} cy={10} r={3.4} fill={col} />
+        <text x={P + si * 122 + 8} y={13} fill="#8b98a7" style="font:9px 'JetBrains Mono'">{s.label}</text>
+        {s.points.map((p: number[], pi: number) => (
+          <circle class="pop" style={`animation-delay:${Math.min((si * 20 + pi) * 0.03, 0.9)}s`} cx={sc.xp(p[0])} cy={sc.yp(p[1])} r={3.1} fill={col} opacity={0.88} />
+        ))}
+      </g>);
+    })}
+    {cover.y && <text x={P} y={H - 3} fill="#5c6875" style="font:9px 'JetBrains Mono'">{cover.y}</text>}
+    {cover.x && <text x={W - P} y={H - 3} text-anchor="end" fill="#5c6875" style="font:9px 'JetBrains Mono'">{cover.x}</text>}
+  </svg>
+)}
+{kind === 'interval' && iv && (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={cover.title ?? 'prediction intervals'}>
+    {cover.title && <text x={P} y="12" fill="#5c6875" style="font:9px 'JetBrains Mono'">{cover.title}</text>}
+    <circle cx={W - P - 118} cy="9" r={3.4} fill="#4fd8eb" /><text x={W - P - 110} y="12" fill="#8b98a7" style="font:9px 'JetBrains Mono'">certain</text>
+    <circle cx={W - P - 56} cy="9" r={3.4} fill="#ff6a00" /><text x={W - P - 48} y="12" fill="#8b98a7" style="font:9px 'JetBrains Mono'">uncertain</text>
+    {cover.rows.map((r: any, i: number) => {
+      const rowH = (H - 46) / cover.rows.length, y = 22 + i * rowH + rowH / 2, hot = iv.hot(r);
+      return (<g>
+        <text x={P} y={y + 3} fill="#8b98a7" style="font:9px 'JetBrains Mono'">{r.label}</text>
+        <line class="pop" style={`animation-delay:${i * 0.07}s`} x1={iv.xp(r.lo)} y1={y} x2={iv.xp(r.hi)} y2={y} stroke={hot ? 'rgba(255,106,0,.55)' : 'rgba(79,216,232,.55)'} stroke-width="5" stroke-linecap="round" />
+        <circle class="pop" style={`animation-delay:${i * 0.07}s`} cx={iv.xp(r.mid)} cy={y} r={4} fill={hot ? '#ff6a00' : '#d9f6ff'} stroke="#0b0f14" stroke-width="1" />
+      </g>);
+    })}
+    <text x={iv.x0} y={H - 3} fill="#5c6875" style="font:9px 'JetBrains Mono'">{iv.d0}</text>
+    <text x={iv.x1} y={H - 3} text-anchor="end" fill="#5c6875" style="font:9px 'JetBrains Mono'">{iv.d1}</text>
+  </svg>
+)}
+{kind === 'pattern' && (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="generative sparkline">
+    {[1,2,3,4].map(i => <line x1={P} y1={P + i * (H - 2 * P) / 5} x2={W - P} y2={P + i * (H - 2 * P) / 5} stroke="rgba(150,172,192,.12)" stroke-width="1" />)}
+    <path d={`${toPath(sparkPts)} L${W - P} ${H - P} L${P} ${H - P} Z`} fill="rgba(79,216,232,.12)" stroke="none" />
+    <path class="draw" pathLength="1" d={toPath(sparkPts)} fill="none" stroke="#4fd8eb" stroke-width="2" />
+    <circle cx={P} cy={H - P - ((sparkPts[0] - 35) / 40) * (H - 2 * P)} r="3.5" fill="#ff6a00" />
+    <text x={P} y="12" fill="#5c6875" style="font:9px 'JetBrains Mono'">{slug}</text>
+    <text x={W - P} y={H - 3} text-anchor="end" fill="#5c6875" style="font:9px 'JetBrains Mono'">seeded from slug</text>
+  </svg>
+)}

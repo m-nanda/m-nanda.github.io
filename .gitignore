@@ -1,0 +1,43 @@
+# Instruksi agen lokal, tidak ikut versioning
+AGENTS.md
+
+# Dependensi dan hasil build
+node_modules/
+dist/
+.astro/
+
+# Lingkungan lokal dan secret
+.env
+.env.*
+!.env.example
+*.local
+
+# Log dan cache tooling
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+.vercel/
+.netlify/
+
+# File sementara
+*.tmp
+*.temp
+*.swp
+*~
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
