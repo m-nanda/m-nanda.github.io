@@ -1,15 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const XP = [
-  { t: ['2022 - kini', '2022 - now'], h: ['Digital Twin ML: Operasi Pembangkit', 'ML Digital Twin: Power Plant Operations'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
-    d: ['Memimpin pengembangan fitur ML untuk digital twin pembangkit berbasis data lapangan yang tidak andal, tervalidasi lewat visualisasi interaktif; memangkas pemrosesan manual dari 1-2 hari menjadi 1-2 menit, terdeploy di 3 unit dan diadopsi sebagai fondasi untuk 5 unit lainnya.',
-        'Led ML feature development for a power-plant digital twin built on unreliable field data, validated through interactive visualization; cut manual processing from 1-2 days to 1-2 minutes, deployed to 3 units and adopted as the foundation for 5 more.'] },
-  { t: ['2022 - kini', '2022 - now'], h: ['NLP: RAG & Text-to-SQL', 'NLP: RAG & Text-to-SQL'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
-    d: ['Membangun prototipe RAG dan pencarian semantik atas dokumen teknis panjang (sitasi file, bagian, dan halaman, menjawab “tidak ditemukan” bila bukti tidak ada), serta antarmuka text-to-SQL yang aman: parsing SQL, allowlist tabel, LIMIT wajib, eksekusi read-only, dan validasi golden set. Retrieval hybrid BM25 + dense dengan reranking, berjalan on-premise dari llama.cpp di CPU hingga vLLM di GPU.',
-        'Built a RAG prototype and semantic search over long technical documents (file, section, and page citations, answering “not found” when evidence is missing), plus a safe text-to-SQL interface: SQL parsing, table allowlist, mandatory LIMIT, read-only execution, and golden-set validation. Hybrid BM25 + dense retrieval with reranking, running on-premise from llama.cpp on CPU to vLLM on GPU.'] },
-  { t: ['2022 - kini', '2022 - now'], h: ['Credit Scoring & Pipeline Data', 'Credit Scoring & Data Pipelines'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
-    d: ['Membangun fitur credit scoring dan menjaga pipeline batch harian; mengurangi waktu refresh laporan dari 6 jam jadi 40 menit.',
-        'Building credit-scoring features and maintaining daily batch pipelines; cut report refresh time from 6 hours to 40 minutes.'] },
+  { t: ['2022 - kini', '2022 - now'], h: ['Data Scientist', 'Data Scientist'], org: 'PT. Sarana Maju Lestari (SML) · Surabaya',
+    d: [['Digital Twin ML', 'Digital Twin ML',
+        'Memimpin pengembangan fitur ML untuk digital twin pembangkit listrik dengan data lapangan yang tidak andal; merancang sistem white-box yang divalidasi melalui visualisasi interaktif, memangkas pemrosesan manual dari 1-2 hari → 2 menit, terdeploy di 3 unit pembangkit dan diadopsi sebagai fondasi untuk 5 unit lainnya.',
+        'Led ML feature development for a power-plant digital twin with unreliable field data; designed a white-box system validated via interactive visualization, cutting manual processing from 1-2 days → 2 minutes, deployed to 3 power plant units and adopted as the foundation for 5 more.'],
+       ['Konsultasi & Delivery AI/ML', 'AI/ML Consulting & Delivery',
+        'Menyampaikan PoC end-to-end dari scoping sampai handover, berkolaborasi dengan IT, engineer lapangan, dan pengguna bisnis; mempresentasikan demo yang berfungsi kepada manajemen, menjalankan sesi edukasi ML, dan mengamankan approval pengadaan infrastruktur AI melalui justifikasi ROI berbasis data.',
+        'Delivered end-to-end PoCs from scoping through handover, collaborating with IT, field engineers, and business users; presented working demos to management, ran ML education sessions, and secured approval for AI infrastructure procurement through data-driven ROI justification.'],
+       ['Edge CV', 'Edge CV',
+        'Membangun analitik CCTV real-time yang mengubah stream RTSP/HLS yang sudah ada menjadi hitungan lalu lintas, heatmap okupansi, dan alert keamanan; merekayasa inferensi adaptif (ONNX/OpenVINO INT8, auto feature-gating) yang mencapai recall ~90% di server CPU-only ARM/x86, memungkinkan monitoring otomatis 24/7 tanpa instalasi kamera baru.',
+        'Built real-time CCTV analytics converting existing RTSP/HLS streams into traffic counts, occupancy heatmaps, and security alerts; engineered adaptive inference (ONNX/OpenVINO INT8, auto feature-gating) achieving ~90% recall on CPU-only ARM/x86 servers, enabling 24/7 automated monitoring without new camera installations.'],
+       ['GenAI Meeting Transcriber', 'GenAI Meeting Transcriber',
+        'Mengembangkan pipeline transkripsi offline yang menghasilkan transkrip berlabel pembicara dan notulen rapat; berjalan sepenuhnya on-premise di hardware CPU-only dengan model terkuantisasi, mengurangi dokumentasi pasca-rapat dari berjam-jam menjadi hitungan menit.',
+        'Developed an offline transcription pipeline producing speaker-labeled transcripts and meeting minutes; runs fully on-premise on CPU-only hardware with quantized models, reducing post-meeting documentation from hours to minutes.'],
+       ['RAG & Pencarian Semantik', 'RAG & Semantic Search',
+        'Membangun prototipe RAG on-premise atas dokumen teknis panjang; jawaban mencantumkan sitasi file/bagian/halaman dan secara eksplisit menyatakan "tidak ditemukan" bila bukti tidak ada. Serving disesuaikan dengan hardware: model terkuantisasi (llama.cpp) di server CPU-only, full-precision (vLLM) di GPU.',
+        'Built an on-premise RAG prototype over long technical documents; answers cite file/section/page and explicitly say "not found" when evidence is missing. Matched serving to hardware: quantized models (llama.cpp) on CPU-only servers, full-precision (vLLM) on GPU.'],
+       ['Text-to-SQL', 'Text-to-SQL',
+        'Membangun antarmuka bahasa natural ke database operasional agar staf non-teknis dapat melayani dirinya sendiri tanpa tim data; keamanan ditegakkan dalam kode, hasil mengembalikan SQL + tabel + chart agar dapat diverifikasi, dan akurasi divalidasi terhadap golden set melalui execution-match scoring.',
+        'Built a natural-language interface to an operational database so non-technical staff self-serve without the data team; enforced safety in code, returned SQL + table + chart for verifiability, and validated accuracy against a golden set via execution-match scoring.']] },
+  { t: ['2021 - 2022', '2021 - 2022'], h: ['Asisten Peneliti', 'Research Assistant'], org: 'Lab Machine Learning and Big Data, Departemen Matematika, Institut Teknologi Sepuluh Nopember (ITS)',
+    d: [] },
 ];
 const OTHER = [
   { t: ['2026', '2026'], kind: ['Capstone Advisor', 'Capstone Advisor'],
@@ -50,7 +62,7 @@ const GROUPS = [
 ];
 
 ---
-<BaseLayout title="Specs - m-nanda" description="Pengalaman profesional Muhammad Nanda Setiawan: digital twin ML, NLP/RAG, credit scoring, mentoring, pendidikan, dan publikasi.">
+<BaseLayout title="Specs - m-nanda" description="Pengalaman profesional Muhammad Nanda Setiawan: digital twin ML, NLP/RAG, mentoring, pendidikan, dan publikasi.">
   <section>
     <div class="wrap">
       <div class="cv-grid">
@@ -75,7 +87,11 @@ const GROUPS = [
                 <div>
                   <h5><span data-id={x.h[0]} data-en={x.h[1]}>{x.h[0]}</span></h5>
                   <p class="org">{x.org}</p>
-                  <p><span data-id={x.d[0]} data-en={x.d[1]}>{x.d[0]}</span></p>
+                  {x.d.length > 0 && (
+                    <ul>
+                      {x.d.map(b => <li><strong><span data-id={b[0]} data-en={b[1]}>{b[0]}</span></strong>: <span data-id={b[2]} data-en={b[3]}>{b[2]}</span></li>)}
+                    </ul>
+                  )}
                 </div>
               </div>
             ))}
